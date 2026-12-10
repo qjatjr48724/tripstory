@@ -163,85 +163,78 @@ class TravelDetailPage extends ConsumerWidget {
                   ),
                 ] else ...[
                   const SizedBox(height: 28),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.group_outlined),
-                    title: const Text('구성원 관리'),
-                    subtitle: const Text('역할 · 총무 · 퇴장 · 여행장 이전'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.go(
-                      '${AppRoutes.travels}/${travel.id}/members',
-                    ),
+                  Text(
+                    '메뉴',
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.place_outlined),
-                    title: const Text('장소 후보'),
-                    subtitle: const Text('가고 싶은 장소 저장 · 지도 보기'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.go(
-                      '${AppRoutes.travels}/${travel.id}/places',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.calendar_month_outlined),
-                    title: const Text('일정'),
-                    subtitle: const Text('날짜별 일정 · 순서 · Plan B'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/schedules',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.receipt_long_outlined),
-                    title: const Text('비용'),
-                    subtitle: const Text('지출 기록 · 분담 · 통화'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/expenses',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.account_balance_wallet_outlined),
-                    title: const Text('정산'),
-                    subtitle: const Text('잔액 · 송금 확인 · 정산 완료'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/settlements',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.airplane_ticket_outlined),
-                    title: const Text('예약'),
-                    subtitle: const Text('교통 · 숙소 · 확인 링크/이미지'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/reservations',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.photo_library_outlined),
-                    title: const Text('사진'),
-                    subtitle: const Text('여행 사진 · 제목 · 메모'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/photos',
-                    ),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.link),
-                    title: const Text('링크'),
-                    subtitle: const Text('자주 쓰는 외부 링크'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.push(
-                      '${AppRoutes.travels}/${travel.id}/links',
-                    ),
+                  const SizedBox(height: 12),
+                  _MenuGrid(
+                    items: [
+                      _MenuItem(
+                        icon: Icons.group_outlined,
+                        title: '구성원',
+                        subtitle: '역할 · 총무 · 퇴장',
+                        onTap: () => context.go(
+                          '${AppRoutes.travels}/${travel.id}/members',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.place_outlined,
+                        title: '장소',
+                        subtitle: '후보 · 지도',
+                        onTap: () => context.go(
+                          '${AppRoutes.travels}/${travel.id}/places',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.calendar_month_outlined,
+                        title: '일정',
+                        subtitle: '날짜 · Plan B',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/schedules',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.receipt_long_outlined,
+                        title: '비용',
+                        subtitle: '지출 · 분담',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/expenses',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.account_balance_wallet_outlined,
+                        title: '정산',
+                        subtitle: '잔액 · 송금',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/settlements',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.airplane_ticket_outlined,
+                        title: '예약',
+                        subtitle: '교통 · 숙소',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/reservations',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.photo_library_outlined,
+                        title: '사진',
+                        subtitle: '앨범 · 메모',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/photos',
+                        ),
+                      ),
+                      _MenuItem(
+                        icon: Icons.link,
+                        title: '링크',
+                        subtitle: '외부 링크',
+                        onTap: () => context.push(
+                          '${AppRoutes.travels}/${travel.id}/links',
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 40),
                   Text(
@@ -254,6 +247,102 @@ class TravelDetailPage extends ConsumerWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _MenuItem {
+  const _MenuItem({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+}
+
+class _MenuGrid extends StatelessWidget {
+  const _MenuGrid({required this.items});
+
+  final List<_MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: items.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 0.92,
+      ),
+      itemBuilder: (context, index) => _MenuCard(item: items[index]),
+    );
+  }
+}
+
+class _MenuCard extends StatelessWidget {
+  const _MenuCard({required this.item});
+
+  final _MenuItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: item.onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceMuted,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(item.icon, color: AppColors.primary, size: 20),
+                ),
+                const Spacer(),
+                Text(
+                  item.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  item.subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
